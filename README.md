@@ -20,6 +20,15 @@ This repository contains Python code to data-mine achievements on the Epic Games
 pip install -r requirements.txt
 ```
 
+## Development
+
+Install the test dependencies and run the test suite:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
 ## Usage
 
 First, download the `sandboxId` associated with every `pageSlug`, via [`epic-games-ratings`][epic-games-ratings].
