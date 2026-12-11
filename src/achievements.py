@@ -19,6 +19,7 @@ def is_a_valid_achievement(achievement):
 def download_achievements(sandbox_ids, save_every=60, verbose=True):
     achievements = load_achievements()
 
+    iter = 0
     for iter, id in enumerate(sandbox_ids, start=1):
         if id in achievements and is_a_valid_achievement(achievements[id]):
             continue
