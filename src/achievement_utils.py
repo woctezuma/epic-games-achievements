@@ -31,6 +31,11 @@ def extract_stats_about_achievements(achievement_data, verbose=True):
     if verbose and len(base_achievement_sets) > 1:
         print(f"Several BASE achievement sets are detected: {base_achievement_sets}")
 
+    if len(base_achievement_sets) == 0:
+        if verbose:
+            print("No BASE achievement set found.")
+        return None
+
     achievement = base_achievement_sets[0]
     achievement['rarity'] = compute_max_unlock_percentage(achievement_data)
     achievement['platinumRarity'] = get_platinum_rarity(achievement_data)

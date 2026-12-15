@@ -13,6 +13,8 @@ def aggregate_ranking(sandbox_ids_dict, achievements):
             continue
 
         achievement = extract_stats_about_achievements(achievement_data)
+        if achievement is None:
+            continue
 
         ranking.append(
             {
