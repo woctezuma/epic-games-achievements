@@ -20,7 +20,9 @@ def test_to_achievement_success(monkeypatch):
         }
     }
     monkeypatch.setattr(
-        query_achievement, "send_post_request_to_api", lambda params, verbose=True: payload
+        query_achievement,
+        "send_post_request_to_api",
+        lambda params, verbose=True: payload,
     )
     assert query_achievement.to_achievement("some-id", verbose=False) == {
         "achievementSets": []
@@ -31,7 +33,9 @@ def test_to_achievement_unexpected_shape(monkeypatch, capsys):
     monkeypatch.setattr(
         query_achievement,
         "send_post_request_to_api",
-        lambda params, verbose=True: {"errors": [{"message": "PersistedQueryNotFound"}]},
+        lambda params, verbose=True: {
+            "errors": [{"message": "PersistedQueryNotFound"}]
+        },
     )
     assert query_achievement.to_achievement("some-id", verbose=True) is None
     assert "Unexpected GraphQL response" in capsys.readouterr().out

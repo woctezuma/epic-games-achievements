@@ -1,22 +1,27 @@
-from src.disk_utils import save_json, get_achievements_fname, load_json
+from typing import Any, Collection, Dict, Optional
+
+from src.disk_utils import get_achievements_fname, load_json, save_json
 from src.query_achievement import to_achievement
 
 
-def has_a_valid_field_value(dictionary, keyword):
+def has_a_valid_field_value(dictionary: Dict[str, Any], keyword: str) -> bool:
     return bool(keyword in dictionary and dictionary[keyword] is not None)
 
 
-def is_a_valid_achievement(achievement):
+def is_a_valid_achievement(achievement: Optional[Dict[str, Any]]) -> bool:
+    if achievement is None:
+        return False
     is_valid = (
-        bool(achievement is not None)
-        and has_a_valid_field_value(achievement, "achievementSets")
+        has_a_valid_field_value(achievement, "achievementSets")
         and len(achievement["achievementSets"]) > 0
     )
 
     return is_valid
 
 
-def download_achievements(sandbox_ids, save_every=60, verbose=True):
+def download_achievements(
+    sandbox_ids: Collection[str], save_every: int = 60, verbose: bool = True
+) -> Dict[str, Any]:
     achievements = load_achievements()
 
     iter = 0
@@ -43,7 +48,7 @@ def download_achievements(sandbox_ids, save_every=60, verbose=True):
     return achievements
 
 
-def load_achievements():
+def load_achievements() -> Dict[str, Any]:
     try:
         achievements = load_json(get_achievements_fname())
     except FileNotFoundError:

@@ -1,3 +1,5 @@
+from typing import Any, Dict, Optional
+
 from src.api import send_post_request_to_api
 
 PERSISTED_QUERY_SHA256: str = (
@@ -5,7 +7,7 @@ PERSISTED_QUERY_SHA256: str = (
 )
 
 
-def get_params_to_query_achievement(sandbox_id: str) -> dict:
+def get_params_to_query_achievement(sandbox_id: str) -> Dict[str, Any]:
     params = {
         "operationName": "Achievement",
         "variables": {"sandboxId": sandbox_id, "locale": "en"},
@@ -20,14 +22,17 @@ def get_params_to_query_achievement(sandbox_id: str) -> dict:
     return params
 
 
-def to_achievement(sandbox_id: str, verbose: bool = True):
+def to_achievement(sandbox_id: str, verbose: bool = True) -> Optional[Dict[str, Any]]:
     params = get_params_to_query_achievement(sandbox_id)
     data = send_post_request_to_api(params, verbose=verbose)
+    achievement: Optional[Dict[str, Any]] = None
     try:
-        achievement = data["data"]["Achievement"]["productAchievementsRecordBySandbox"]
+        if data is not None:
+            achievement = data["data"]["Achievement"][
+                "productAchievementsRecordBySandbox"
+            ]
     except (TypeError, KeyError):
-        achievement = None
-        if verbose and data is not None:
+        if verbose:
             print(
                 f"Unexpected GraphQL response for sandboxId={sandbox_id} "
                 f"(the persisted query hash may be outdated): {str(data)[:500]}"
