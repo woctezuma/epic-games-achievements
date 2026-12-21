@@ -11,6 +11,8 @@ This repository contains Python code to data-mine achievements on the Epic Games
 > [!Note]
 > As of January 22, 2025, the leak is plugged: `numProgressed` and `numCompleted` cannot be directly fetched from Epic Games anymore.
 
+Consequently, the data files checked into [`data/`](data) (including the ranking CSV) are a **historical snapshot** collected before that date, and the player-count columns described below cannot be refreshed with fresh API responses. The code remains available for inspecting the snapshot, and for fetching achievement metadata that is still exposed by the GraphQL API.
+
 ## Requirements
 
 -   Install the latest version of [Python 3.X][python-download-url].
@@ -22,16 +24,20 @@ pip install -r requirements.txt
 
 ## Development
 
-Install the test dependencies and run the test suite:
+Install the test dependencies, then run the linter, the type checker, and the test suite:
 
 ```bash
 pip install -r requirements-dev.txt
+ruff check .
+ruff format --check .
+mypy
 pytest
 ```
 
 ## Usage
 
 First, download the `sandboxId` associated with every `pageSlug`, via [`epic-games-ratings`][epic-games-ratings].
+The following scripts live in **that** repository (not this one); run them from your local clone of [`epic-games-ratings`][epic-games-ratings]:
 ```bash
 python download_store_products.py
 python download_sandbox_ids.py
@@ -40,6 +46,7 @@ The output is stored in:
 ```
 data/sandbox_ids.json
 ```
+Copy `data/sandbox_ids.json` (and, optionally, the store data chunks below) into the `data/` folder of this repository.
 NB: to distinguish base editions of games from DLC, it is recommended (but not mandatory) to keep a copy of:
 ```
 data/store_data_0.json
