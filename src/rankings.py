@@ -1,9 +1,13 @@
+from typing import Any, Dict, List
+
 from src.achievement_utils import extract_stats_about_achievements
 from src.disk_utils import get_ranking_fname
 from src.player_utils import estimate_num_players
 
 
-def aggregate_ranking(sandbox_ids_dict, achievements):
+def aggregate_ranking(
+    sandbox_ids_dict: Dict[str, str], achievements: Dict[str, Any]
+) -> List[Dict[str, Any]]:
     ranking = list()
 
     for slug, sandbox_id in sandbox_ids_dict.items():
@@ -24,21 +28,22 @@ def aggregate_ranking(sandbox_ids_dict, achievements):
                 "num_completed": achievement["numCompleted"],
                 "num_achievements": achievement["totalAchievements"],
                 "total_xp": achievement["totalXP"],
-                "rarity": achievement['rarity'],
-                "platinum_rarity": achievement['platinumRarity'],
-                "estimated_num_players": estimate_num_players(achievement["numCompleted"],
-                                                              achievement['platinumRarity'])
+                "rarity": achievement["rarity"],
+                "platinum_rarity": achievement["platinumRarity"],
+                "estimated_num_players": estimate_num_players(
+                    achievement["numCompleted"], achievement["platinumRarity"]
+                ),
             }
         )
 
     return ranking
 
 
-def sort_ranking(ranking):
+def sort_ranking(ranking: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return sorted(ranking, key=lambda x: x["num_progressed"], reverse=True)
 
 
-def export_ranking_to_csv(ranking):
+def export_ranking_to_csv(ranking: List[Dict[str, Any]]) -> None:
     with open(get_ranking_fname(), "w", encoding="utf8") as f:
         f.write(
             "Game slug, #players (via EOS overlay), #completionists, % of completionists, #players (estimate), #achievements, Max % for an achievement, Total XP\n"

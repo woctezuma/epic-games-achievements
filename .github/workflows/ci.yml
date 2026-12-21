@@ -17,6 +17,12 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+      - name: Type check
+        run: mypy
       - name: Syntax check
         run: python -m compileall -q src download_achievements.py export_results.py
       - name: Run tests

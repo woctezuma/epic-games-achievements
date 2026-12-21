@@ -7,7 +7,7 @@ from src.tracker_utils import export_sandbox_ids_for_tracker
 from src.trim_utils import trim_achievements, trim_sandbox_ids_dict
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
         description="Export trimmed achievements and the game ranking to CSV/JSON."
     )
